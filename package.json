@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@grafana/faro-react": "^2.8.2",
+    "@grafana/faro-web-tracing": "^2.8.2"
+  }
+}
