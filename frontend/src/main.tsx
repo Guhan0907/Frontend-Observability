@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 
-import { initializeFaro, getWebInstrumentations } from '@grafana/faro-react';
+import { initializeFaro, getWebInstrumentations, ReactIntegration } from '@grafana/faro-react';
 import { TracingInstrumentation } from '@grafana/faro-web-tracing';
 
 initializeFaro({
@@ -15,6 +15,8 @@ initializeFaro({
   instrumentations: [
     ...getWebInstrumentations(),
     new TracingInstrumentation(),
+    // Required for FaroErrorBoundary to report caught render errors.
+    new ReactIntegration(),
   ],
 });
 
